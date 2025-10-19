@@ -6,6 +6,7 @@ import CategoryCard from "@/components/CategoryCard";
 import ProductCard from "@/components/ProductCard";
 import ShoppingCart from "@/components/ShoppingCart";
 import Footer from "@/components/Footer";
+import FloatingDecoration from "@/components/FloatingDecoration";
 import { products } from "@/lib/products";
 import { useToast } from "@/hooks/use-toast";
 
@@ -116,21 +117,25 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col relative">
+      <FloatingDecoration />
       <Header 
         cartCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)}
         onCartClick={() => setCartOpen(true)}
       />
       
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         <HeroSlider slides={slides} />
         <BenefitsBar />
         
         <section className="py-16">
           <div className="max-w-7xl mx-auto px-4 md:px-8">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-center mb-12">
-              Категории
-            </h2>
+            <div className="text-center mb-12">
+              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/70">
+                Категории
+              </h2>
+              <div className="h-1 w-24 bg-gradient-to-r from-primary to-accent rounded-full mx-auto" />
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {categories.map((category, index) => (
                 <CategoryCard
@@ -144,11 +149,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-16 bg-sidebar/30">
+        <section className="py-16 bg-gradient-to-b from-sidebar/30 to-background relative">
           <div className="max-w-7xl mx-auto px-4 md:px-8">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-center mb-12">
-              Популярные товары
-            </h2>
+            <div className="text-center mb-12">
+              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/70">
+                Популярные товары
+              </h2>
+              <div className="h-1 w-24 bg-gradient-to-r from-primary to-accent rounded-full mx-auto" />
+            </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
               {products.map((product) => (
                 <ProductCard

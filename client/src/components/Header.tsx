@@ -13,35 +13,35 @@ export default function Header({ cartCount, onCartClick }: HeaderProps) {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
           <button 
-            className="lg:hidden"
+            className="lg:hidden hover-elevate rounded-full p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
 
-          <div className="font-serif text-xl md:text-2xl font-bold text-primary">
+          <div className="font-serif text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary to-accent">
             Sweet Delights
           </div>
 
           <nav className="hidden lg:flex items-center gap-6">
-            <a href="#" className="text-sm font-medium hover:text-primary transition-colors" data-testid="link-catalog">
+            <a href="#" className="text-sm font-medium hover:text-primary transition-all hover:scale-105" data-testid="link-catalog">
               Каталог
             </a>
-            <a href="#" className="text-sm font-medium hover:text-primary transition-colors" data-testid="link-chocolates">
+            <a href="#" className="text-sm font-medium hover:text-primary transition-all hover:scale-105" data-testid="link-chocolates">
               Шоколад
             </a>
-            <a href="#" className="text-sm font-medium hover:text-primary transition-colors" data-testid="link-candies">
+            <a href="#" className="text-sm font-medium hover:text-primary transition-all hover:scale-105" data-testid="link-candies">
               Конфеты
             </a>
-            <a href="#" className="text-sm font-medium hover:text-primary transition-colors" data-testid="link-accessories">
+            <a href="#" className="text-sm font-medium hover:text-primary transition-all hover:scale-105" data-testid="link-accessories">
               Аксессуары
             </a>
-            <a href="#" className="text-sm font-medium text-destructive hover:text-destructive/80 transition-colors" data-testid="link-sale">
+            <a href="#" className="text-sm font-semibold text-transparent bg-clip-text bg-gradient-to-r from-destructive to-destructive/70 hover:scale-110 transition-all" data-testid="link-sale">
               SALE
             </a>
           </nav>
@@ -85,7 +85,7 @@ export default function Header({ cartCount, onCartClick }: HeaderProps) {
             >
               <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center" data-testid="text-cart-count">
+                <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-gradient-to-r from-primary to-accent text-primary-foreground text-xs flex items-center justify-center shadow-lg animate-bounce-soft" data-testid="text-cart-count">
                   {cartCount}
                 </span>
               )}
