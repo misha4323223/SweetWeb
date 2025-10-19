@@ -37,7 +37,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
   };
 
   return (
-    <div className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden bg-muted">
+    <div className="relative w-full h-[50vh] md:h-[70vh] overflow-hidden bg-gradient-to-br from-pink-50 to-purple-50">
       {slides.map((slide, index) => (
         <div
           key={slide.id}
@@ -50,18 +50,18 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
             alt={slide.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center text-white max-w-3xl px-4">
-              <h1 className="font-serif text-4xl md:text-6xl font-bold mb-4" data-testid={`text-slide-title-${index}`}>
+              <h1 className="font-serif text-4xl md:text-6xl font-bold mb-4 drop-shadow-2xl text-candy" data-testid={`text-slide-title-${index}`}>
                 {slide.title}
               </h1>
-              <p className="text-lg md:text-xl mb-8 text-white/90" data-testid={`text-slide-subtitle-${index}`}>
+              <p className="text-lg md:text-xl mb-8 text-white drop-shadow-lg" data-testid={`text-slide-subtitle-${index}`}>
                 {slide.subtitle}
               </p>
               <Button 
                 size="lg" 
-                className="bg-primary/90 backdrop-blur-sm hover:bg-primary"
+                className="bg-gradient-to-r from-primary via-pink-500 to-accent text-white shadow-2xl hover:shadow-pink-500/50 hover:scale-105 transition-all duration-300 glossy relative overflow-hidden sprinkles"
                 data-testid={`button-slide-cta-${index}`}
               >
                 {slide.buttonText}

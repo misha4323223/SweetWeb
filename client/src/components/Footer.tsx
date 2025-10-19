@@ -5,8 +5,12 @@ import { Button } from "@/components/ui/button";
 
 export default function Footer() {
   return (
-    <footer className="bg-sidebar border-t">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
+    <footer className="bg-gradient-to-b from-pink-50/30 to-sidebar border-t border-pink-200/30 relative overflow-hidden">
+      <div className="absolute inset-0 opacity-20">
+        <div className="absolute top-0 left-0 w-64 h-64 bg-pink-300/30 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-80 h-80 bg-purple-300/30 rounded-full blur-3xl" />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
             <h3 className="font-serif text-xl font-bold text-primary mb-4">
